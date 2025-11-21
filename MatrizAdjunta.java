@@ -104,4 +104,37 @@ public class MatrizAdjunta {
         return menor;
     }
 
+    public static double determinante(double[][] matriz) {
+        int n = matriz.length;
+        if (n == 1) return matriz[0][0];
+        if (n == 2) return (matriz[0][0] * matriz[1][1]) - (matriz[0][1] * matriz[1][0]);
 
+        double det = 0;
+        for (int j = 0; j < n; j++) {
+            det += matriz[0][j] * Math.pow(-1, 0 + j) * determinante(matrizMenor(matriz, 0, j));
+        }
+        return det;
+    }
+
+    public static void imprimirMatriz(double[][] matriz) {
+        for (double[] fila : matriz) {
+            for (double valor : fila) {
+                System.out.printf("%.2f ", valor);
+            }
+            System.out.println();
+        }
+    }
+
+    public static void escribirArchivo(double[][] matriz, String nombreArchivo) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(nombreArchivo))) {
+            for (double[] fila : matriz) {
+                for (double valor : fila) {
+                    bw.write(String.format("%.4f ", valor));
+                }
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("error al escribir archivo: " + e.getMessage());
+        }
+    }
+}
